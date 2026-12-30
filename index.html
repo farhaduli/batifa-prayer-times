@@ -70,5 +70,22 @@ document.addEventListener("visibilitychange",()=>{
 show();
 setInterval(show,20000);
 </script>
+  <script>
+function markNext(){
+  const n=now();
+  let day=n.date;
+  let i=DATA[day.slice(5)].findIndex((x,k)=>k!==1&&x>n.time);
+  if(i<0){ // after Isha: tomorrow's Fajr
+    const t=new Date(day+"T12:00:00Z");
+    t.setUTCDate(t.getUTCDate()+1);
+    day=t.toISOString().slice(0,10);
+    i=0;
+    if(input.value===n.date){input.value=day;show();}
+  }
+  [...list.children].forEach((li,k)=>li.classList.toggle("next",input.value===day&&k===i));
+}
+new MutationObserver(markNext).observe(list,{childList:true});
+markNext();
+</script>
 </body>
 </html>
